@@ -1,0 +1,1749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Urban Brew Café | Fresh Coffee, Cozy Vibes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&family=Dancing+Script:wght@600&display=swap" rel="stylesheet" />
+  <style>
+    /* ── CSS Variables ── */
+    :root {
+      --espresso:   #1a0a00;
+      --dark-roast: #2c1308;
+      --mahogany:   #4a1c0e;
+      --sienna:     #7b3a1e;
+      --caramel:    #c07840;
+      --gold:       #d4a057;
+      --cream:      #f5ead6;
+      --latte:      #e8d5b0;
+      --milk:       #fdf6e9;
+      --white:      #ffffff;
+      --text-dark:  #1a0a00;
+      --text-mid:   #5a3825;
+      --text-light: #8b6040;
+      --ease-smooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--milk);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ── Utility ── */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .section-label {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.1rem;
+      color: var(--caramel);
+      letter-spacing: 0.05em;
+      display: block;
+      margin-bottom: 8px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      color: var(--espresso);
+      line-height: 1.15;
+      font-weight: 700;
+    }
+    .section-title em {
+      font-style: italic;
+      color: var(--sienna);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 32px;
+      border-radius: 50px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.3s var(--ease-smooth);
+      border: none;
+      letter-spacing: 0.03em;
+    }
+    .btn-primary {
+      background: var(--caramel);
+      color: var(--white);
+      box-shadow: 0 4px 20px rgba(192, 120, 64, 0.4);
+    }
+    .btn-primary:hover {
+      background: var(--sienna);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(123, 58, 30, 0.45);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 2px solid rgba(255,255,255,0.6);
+    }
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.15);
+      border-color: var(--white);
+    }
+
+    /* ── Scrollbar ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--latte); }
+    ::-webkit-scrollbar-thumb { background: var(--caramel); border-radius: 3px; }
+
+    /* ════════════════════════════════
+       NAVBAR
+    ════════════════════════════════ */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 999;
+      padding: 20px 0;
+      transition: all 0.4s var(--ease-smooth);
+    }
+    .navbar.scrolled {
+      background: rgba(26, 10, 0, 0.95);
+      backdrop-filter: blur(12px);
+      padding: 12px 0;
+      box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+    }
+    .navbar .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: var(--white);
+      letter-spacing: -0.02em;
+    }
+    .logo span { color: var(--gold); }
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,0.8);
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0; right: 0;
+      height: 1.5px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transition: transform 0.3s var(--ease-smooth);
+      transform-origin: left;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+    .nav-cta { padding: 10px 24px; font-size: 0.85rem; }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile nav */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: var(--espresso);
+      z-index: 998;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    .mobile-nav.open { opacity: 1; pointer-events: all; }
+    .mobile-nav a {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--cream);
+      font-weight: 700;
+    }
+    .mobile-nav a:hover { color: var(--gold); }
+
+    /* ════════════════════════════════
+       HERO
+    ════════════════════════════════ */
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, rgba(26,10,0,0.85) 0%, rgba(74,28,14,0.7) 50%, rgba(26,10,0,0.9) 100%),
+        url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1600&q=80') center/cover no-repeat;
+      transform: scale(1.05);
+      animation: heroZoom 12s ease-out forwards;
+    }
+    @keyframes heroZoom {
+      from { transform: scale(1.1); }
+      to   { transform: scale(1.0); }
+    }
+
+    /* Grain overlay */
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      opacity: 0.3;
+      pointer-events: none;
+    }
+
+    .hero .container {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      padding-top: 80px;
+    }
+    .hero-content { animation: fadeUp 1s 0.3s both; }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(212, 160, 87, 0.2);
+      border: 1px solid rgba(212, 160, 87, 0.4);
+      border-radius: 50px;
+      padding: 6px 16px;
+      color: var(--gold);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .hero-badge::before { content: '☕'; font-size: 0.9rem; }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      color: var(--white);
+      line-height: 1.05;
+      font-weight: 900;
+      margin-bottom: 20px;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold);
+      display: block;
+    }
+    .hero-subtitle {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.7;
+      margin-bottom: 36px;
+      max-width: 420px;
+    }
+    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+      margin-top: 52px;
+      padding-top: 32px;
+      border-top: 1px solid rgba(255,255,255,0.15);
+    }
+    .stat-item {}
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    .stat-label {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.55);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-top: 2px;
+    }
+
+    /* Hero visual card */
+    .hero-visual {
+      animation: fadeUp 1s 0.6s both;
+    }
+    .hero-card {
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 24px;
+      padding: 32px;
+      color: var(--white);
+    }
+    .hero-card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      margin-bottom: 20px;
+      color: var(--gold);
+    }
+    .specials-list { display: flex; flex-direction: column; gap: 14px; }
+    .special-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 16px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 12px;
+      transition: background 0.2s;
+    }
+    .special-item:hover { background: rgba(255,255,255,0.12); }
+    .special-emoji { font-size: 1.4rem; }
+    .special-info { flex: 1; }
+    .special-name { font-weight: 600; font-size: 0.95rem; }
+    .special-desc { font-size: 0.78rem; color: rgba(255,255,255,0.55); margin-top: 2px; }
+    .special-price { font-family: 'Playfair Display', serif; color: var(--gold); font-weight: 700; }
+    .hero-card-footer {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.5);
+    }
+    .open-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(34, 197, 94, 0.2);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      border-radius: 50px;
+      padding: 4px 12px;
+      color: #86efac;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .open-dot {
+      width: 6px; height: 6px;
+      background: #22c55e;
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    /* Scroll hint */
+    .scroll-hint {
+      position: absolute;
+      bottom: 36px; left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,0.4);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      animation: fadeUp 1s 1.2s both;
+    }
+    .scroll-line {
+      width: 1px; height: 40px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.4), transparent);
+      animation: scrollLine 2s infinite;
+    }
+    @keyframes scrollLine {
+      0% { transform: scaleY(0); transform-origin: top; }
+      50% { transform: scaleY(1); transform-origin: top; }
+      51% { transform: scaleY(1); transform-origin: bottom; }
+      100% { transform: scaleY(0); transform-origin: bottom; }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ════════════════════════════════
+       MARQUEE STRIP
+    ════════════════════════════════ */
+    .marquee-strip {
+      background: var(--caramel);
+      padding: 14px 0;
+      overflow: hidden;
+    }
+    .marquee-track {
+      display: flex;
+      gap: 48px;
+      animation: marquee 20s linear infinite;
+      width: max-content;
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    .marquee-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--white);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+    }
+    .marquee-dot { width: 4px; height: 4px; background: rgba(255,255,255,0.5); border-radius: 50%; }
+
+    /* ════════════════════════════════
+       ABOUT SECTION
+    ════════════════════════════════ */
+    .about {
+      padding: 120px 0;
+      background: var(--milk);
+      position: relative;
+    }
+    .about::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, transparent, var(--caramel), transparent);
+    }
+    .about .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .about-images {
+      position: relative;
+    }
+    .about-img-main {
+      width: 100%;
+      height: 480px;
+      object-fit: cover;
+      border-radius: 20px;
+      box-shadow: 20px 20px 60px rgba(74,28,14,0.2);
+    }
+    .about-img-accent {
+      position: absolute;
+      bottom: -30px; right: -30px;
+      width: 200px; height: 200px;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 6px solid var(--milk);
+      box-shadow: 10px 10px 40px rgba(74,28,14,0.15);
+    }
+    .about-content {}
+    .about-text {
+      font-size: 1.05rem;
+      color: var(--text-mid);
+      line-height: 1.8;
+      margin: 24px 0 36px;
+    }
+    .about-pillars {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .pillar {
+      background: var(--cream);
+      border-radius: 14px;
+      padding: 20px;
+      border-left: 3px solid var(--caramel);
+    }
+    .pillar-icon { font-size: 1.5rem; margin-bottom: 8px; }
+    .pillar-title { font-weight: 700; font-size: 0.95rem; color: var(--espresso); margin-bottom: 4px; }
+    .pillar-text { font-size: 0.82rem; color: var(--text-light); line-height: 1.5; }
+
+    /* ════════════════════════════════
+       MENU SECTION
+    ════════════════════════════════ */
+    .menu {
+      padding: 120px 0;
+      background: var(--dark-roast);
+      position: relative;
+      overflow: hidden;
+    }
+    .menu::before {
+      content: 'MENU';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: 'Playfair Display', serif;
+      font-size: 20vw;
+      font-weight: 900;
+      color: rgba(255,255,255,0.02);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    .menu .section-title { color: var(--cream); }
+    .menu .section-label { color: var(--gold); }
+    .menu-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .menu-filter {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+    .filter-btn {
+      padding: 8px 20px;
+      border-radius: 50px;
+      border: 1.5px solid rgba(255,255,255,0.2);
+      background: transparent;
+      color: rgba(255,255,255,0.6);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--caramel);
+      border-color: var(--caramel);
+      color: var(--white);
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .menu-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: all 0.35s var(--ease-smooth);
+      cursor: pointer;
+      display: none; /* controlled by JS */
+    }
+    .menu-card.visible { display: block; }
+    .menu-card:hover {
+      transform: translateY(-6px);
+      background: rgba(255,255,255,0.09);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    }
+    .menu-card-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      transition: transform 0.4s var(--ease-smooth);
+    }
+    .menu-card:hover .menu-card-img { transform: scale(1.05); }
+    .menu-card-body { padding: 20px; }
+    .menu-card-category {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .menu-card-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: var(--cream);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .menu-card-desc {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.45);
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+    .menu-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .menu-card-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .menu-tag {
+      font-size: 0.72rem;
+      padding: 4px 10px;
+      border-radius: 50px;
+      font-weight: 600;
+    }
+    .tag-hot { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+    .tag-cold { background: rgba(59, 130, 246, 0.2); color: #93c5fd; }
+    .tag-new { background: rgba(34, 197, 94, 0.2); color: #86efac; }
+    .tag-veg { background: rgba(134, 239, 172, 0.1); color: #86efac; }
+
+    /* ════════════════════════════════
+       BOOKING SECTION
+    ════════════════════════════════ */
+    .booking {
+      padding: 120px 0;
+      background: var(--cream);
+      position: relative;
+    }
+    .booking-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+    .booking-info {}
+    .booking-tagline {
+      font-size: 1.05rem;
+      color: var(--text-mid);
+      line-height: 1.8;
+      margin: 20px 0 36px;
+    }
+    .booking-perks { display: flex; flex-direction: column; gap: 16px; }
+    .perk {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .perk-icon {
+      width: 44px; height: 44px;
+      background: var(--caramel);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+      color: white;
+    }
+    .perk-title { font-weight: 700; font-size: 0.95rem; color: var(--espresso); }
+    .perk-text { font-size: 0.82rem; color: var(--text-light); margin-top: 2px; line-height: 1.5; }
+
+    /* Booking Form */
+    .booking-form-wrap {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 40px;
+      box-shadow: 0 20px 60px rgba(74,28,14,0.12);
+    }
+    .form-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: var(--espresso);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .form-subtitle {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      margin-bottom: 28px;
+    }
+    .form-group { margin-bottom: 20px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-mid);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 13px 16px;
+      border: 1.5px solid var(--latte);
+      border-radius: 12px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      color: var(--espresso);
+      background: var(--milk);
+      outline: none;
+      transition: all 0.25s;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--caramel);
+      background: var(--white);
+      box-shadow: 0 0 0 3px rgba(192, 120, 64, 0.12);
+    }
+    input.error { border-color: #ef4444; }
+    .error-msg { font-size: 0.75rem; color: #ef4444; margin-top: 5px; display: none; }
+    .error-msg.show { display: block; }
+    select { cursor: pointer; }
+    textarea { resize: vertical; min-height: 90px; }
+    .form-submit { margin-top: 8px; }
+    .btn-submit {
+      width: 100%;
+      padding: 15px;
+      justify-content: center;
+      font-size: 1rem;
+    }
+
+    /* Confirmation */
+    .booking-confirmation {
+      display: none;
+      text-align: center;
+      padding: 20px 0;
+    }
+    .booking-confirmation.show { display: block; }
+    .confirm-icon { font-size: 4rem; margin-bottom: 16px; }
+    .confirm-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--espresso);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .confirm-text { color: var(--text-mid); line-height: 1.7; font-size: 0.95rem; }
+    .confirm-details {
+      margin: 20px 0;
+      padding: 16px;
+      background: var(--cream);
+      border-radius: 12px;
+      font-size: 0.88rem;
+      color: var(--text-mid);
+    }
+    .confirm-details strong { color: var(--espresso); }
+
+    /* ════════════════════════════════
+       TESTIMONIALS
+    ════════════════════════════════ */
+    .testimonials {
+      padding: 100px 0;
+      background: var(--espresso);
+      overflow: hidden;
+    }
+    .testimonials .section-title { color: var(--cream); }
+    .testimonials .section-label { color: var(--gold); }
+    .testimonials-header { text-align: center; margin-bottom: 56px; }
+    .reviews-track {
+      display: flex;
+      gap: 24px;
+      overflow-x: auto;
+      padding-bottom: 20px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      cursor: grab;
+    }
+    .reviews-track::-webkit-scrollbar { display: none; }
+    .review-card {
+      min-width: 340px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px;
+      padding: 28px;
+      flex-shrink: 0;
+    }
+    .review-stars { color: var(--gold); font-size: 1rem; margin-bottom: 14px; letter-spacing: 2px; }
+    .review-text {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.75);
+      line-height: 1.7;
+      margin-bottom: 20px;
+      font-style: italic;
+    }
+    .review-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .review-avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--caramel);
+    }
+    .review-name { font-weight: 700; color: var(--cream); font-size: 0.9rem; }
+    .review-loc { font-size: 0.78rem; color: rgba(255,255,255,0.4); margin-top: 2px; }
+
+    /* ════════════════════════════════
+       CONTACT SECTION
+    ════════════════════════════════ */
+    .contact {
+      padding: 120px 0;
+      background: var(--milk);
+    }
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 80px;
+      align-items: start;
+    }
+    .contact-info {}
+    .contact-tagline {
+      font-size: 1.05rem;
+      color: var(--text-mid);
+      line-height: 1.8;
+      margin: 20px 0 36px;
+    }
+    .contact-cards { display: flex; flex-direction: column; gap: 16px; }
+    .contact-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 20px;
+      background: var(--cream);
+      border-radius: 16px;
+      transition: all 0.25s;
+    }
+    .contact-card:hover {
+      transform: translateX(4px);
+      box-shadow: 4px 4px 20px rgba(74,28,14,0.1);
+    }
+    .contact-icon {
+      width: 48px; height: 48px;
+      background: var(--caramel);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+      color: white;
+    }
+    .contact-card-title { font-weight: 700; color: var(--espresso); margin-bottom: 2px; }
+    .contact-card-value { font-size: 0.9rem; color: var(--text-mid); }
+    .contact-card-value a { color: var(--caramel); }
+    .hours-grid {
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .hour-row { display: flex; justify-content: space-between; font-size: 0.82rem; color: var(--text-light); }
+    .hour-row strong { color: var(--text-mid); }
+
+    /* Map embed */
+    .map-wrap {
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(74,28,14,0.15);
+    }
+    .map-wrap iframe {
+      width: 100%;
+      height: 460px;
+      border: none;
+      display: block;
+    }
+    .social-links {
+      display: flex;
+      gap: 12px;
+      margin-top: 28px;
+    }
+    .social-btn {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      background: var(--caramel);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      transition: all 0.25s;
+      text-decoration: none;
+    }
+    .social-btn:hover { background: var(--sienna); transform: translateY(-2px); }
+
+    /* ════════════════════════════════
+       FOOTER
+    ════════════════════════════════ */
+    footer {
+      background: var(--espresso);
+      padding: 60px 0 30px;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 60px;
+      margin-bottom: 50px;
+    }
+    .footer-brand .logo { font-size: 1.8rem; margin-bottom: 14px; }
+    .footer-desc { font-size: 0.88rem; color: rgba(255,255,255,0.45); line-height: 1.7; max-width: 260px; }
+    .footer-col-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      color: var(--cream);
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+    .footer-links { display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a { font-size: 0.88rem; color: rgba(255,255,255,0.45); transition: color 0.2s; }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.3);
+    }
+    .footer-bottom a { color: var(--gold); }
+
+    /* ════════════════════════════════
+       BACK TO TOP
+    ════════════════════════════════ */
+    .back-top {
+      position: fixed;
+      bottom: 32px; right: 32px;
+      width: 48px; height: 48px;
+      background: var(--caramel);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      cursor: pointer;
+      z-index: 997;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.3s;
+      box-shadow: 0 4px 20px rgba(192, 120, 64, 0.4);
+      border: none;
+    }
+    .back-top.visible { opacity: 1; transform: translateY(0); }
+    .back-top:hover { background: var(--sienna); }
+
+    /* ════════════════════════════════
+       REVEAL ANIMATIONS
+    ════════════════════════════════ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s var(--ease-smooth), transform 0.7s var(--ease-smooth);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ════════════════════════════════
+       RESPONSIVE
+    ════════════════════════════════ */
+    @media (max-width: 900px) {
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .mobile-nav { display: flex; }
+
+      .hero .container { grid-template-columns: 1fr; gap: 40px; padding-top: 100px; }
+      .hero-visual { display: none; }
+      .hero-title { font-size: clamp(2.5rem, 10vw, 4rem); }
+      .hero-stats { gap: 24px; }
+
+      .about .container { grid-template-columns: 1fr; gap: 50px; }
+      .about-img-accent { display: none; }
+
+      .booking-wrap { grid-template-columns: 1fr; gap: 50px; }
+      .form-row { grid-template-columns: 1fr; }
+
+      .contact-wrap { grid-template-columns: 1fr; gap: 50px; }
+
+      .footer-top { grid-template-columns: 1fr; gap: 36px; }
+      .footer-bottom { flex-direction: column; gap: 10px; text-align: center; }
+
+      .about-pillars { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .menu-grid { grid-template-columns: 1fr; }
+      .hero-actions { flex-direction: column; }
+      .booking-form-wrap { padding: 28px 20px; }
+      .hero-stats { flex-wrap: wrap; gap: 20px; }
+      .menu-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══════════ NAVBAR ══════════ -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <div class="logo">Urban<span>Brew</span></div>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#booking">Booking</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="#booking" class="btn btn-primary nav-cta">Book a Table</a>
+      <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile nav -->
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#home" onclick="toggleMenu()">Home</a>
+    <a href="#about" onclick="toggleMenu()">About</a>
+    <a href="#menu" onclick="toggleMenu()">Menu</a>
+    <a href="#booking" onclick="toggleMenu()">Booking</a>
+    <a href="#contact" onclick="toggleMenu()">Contact</a>
+    <a href="#booking" class="btn btn-primary" onclick="toggleMenu()">Book a Table</a>
+  </div>
+
+  <!-- ══════════ HERO ══════════ -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge">Now Open · Mumbai, India</div>
+        <h1 class="hero-title">
+          Fresh Coffee,<br>
+          <em>Cozy Vibes.</em>
+        </h1>
+        <p class="hero-subtitle">
+          More than just coffee — it's where conversations happen, mornings begin, 
+          and your favourite corner of the city comes alive.
+        </p>
+        <div class="hero-actions">
+          <a href="#booking" class="btn btn-primary">☕ Book a Table</a>
+          <a href="#menu" class="btn btn-outline">Explore Menu</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-number">4.9★</div>
+            <div class="stat-label">Rating</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">2K+</div>
+            <div class="stat-label">Happy Guests</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">35+</div>
+            <div class="stat-label">Menu Items</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card">
+          <div class="hero-card-title">☀️ Today's Specials</div>
+          <div class="specials-list">
+            <div class="special-item">
+              <div class="special-emoji">☕</div>
+              <div class="special-info">
+                <div class="special-name">Signature Caramel Latte</div>
+                <div class="special-desc">House blend + salted caramel drizzle</div>
+              </div>
+              <div class="special-price">₹220</div>
+            </div>
+            <div class="special-item">
+              <div class="special-emoji">🧁</div>
+              <div class="special-info">
+                <div class="special-name">Blueberry Cheesecake</div>
+                <div class="special-desc">Freshly baked, limited stock</div>
+              </div>
+              <div class="special-price">₹280</div>
+            </div>
+            <div class="special-item">
+              <div class="special-emoji">🥤</div>
+              <div class="special-info">
+                <div class="special-name">Iced Hazelnut Mocha</div>
+                <div class="special-desc">Chilled, velvety & indulgent</div>
+              </div>
+              <div class="special-price">₹260</div>
+            </div>
+          </div>
+          <div class="hero-card-footer">
+            <div class="open-badge">
+              <div class="open-dot"></div>
+              Open Now
+            </div>
+            <span>Mon–Sun · 8 AM – 10 PM</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ══════════ MARQUEE ══════════ -->
+  <div class="marquee-strip" aria-hidden="true">
+    <div class="marquee-track">
+      <div class="marquee-item">☕ Espresso <div class="marquee-dot"></div></div>
+      <div class="marquee-item">🥛 Cappuccino <div class="marquee-dot"></div></div>
+      <div class="marquee-item">🧁 Freshly Baked <div class="marquee-dot"></div></div>
+      <div class="marquee-item">🍵 Matcha Latte <div class="marquee-dot"></div></div>
+      <div class="marquee-item">🧋 Cold Brew <div class="marquee-dot"></div></div>
+      <div class="marquee-item">🥐 Croissants <div class="marquee-dot"></div></div>
+      <div class="marquee-item">🎵 Live Music Weekends <div class="marquee-dot"></div></div>
+      <div class="marquee-item">☕ Espresso <div class="marquee-dot"></div></div>
+      <div class="marquee-item">🥛 Cappuccino <div class="marquee-dot"></div></div>
+      <div class="marquee-item">🧁 Freshly Baked <div class="marquee-dot"></div></div>
+      <div class="marquee-item">🍵 Matcha Latte <div class="marquee-dot"></div></div>
+      <div class="marquee-item">🧋 Cold Brew <div class="marquee-dot"></div></div>
+      <div class="marquee-item">🥐 Croissants <div class="marquee-dot"></div></div>
+      <div class="marquee-item">🎵 Live Music Weekends <div class="marquee-dot"></div></div>
+    </div>
+  </div>
+
+  <!-- ══════════ ABOUT ══════════ -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-images reveal">
+        <img
+          src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?w=800&q=80"
+          alt="Urban Brew Café Interior"
+          class="about-img-main"
+          loading="lazy"
+        />
+        <img
+          src="https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?w=400&q=80"
+          alt="Coffee cup"
+          class="about-img-accent"
+          loading="lazy"
+        />
+      </div>
+      <div class="about-content">
+        <span class="section-label reveal">Our Story</span>
+        <h2 class="section-title reveal reveal-delay-1">
+          More than a café,<br><em>a community.</em>
+        </h2>
+        <p class="about-text reveal reveal-delay-2">
+          Born from a love of great coffee and even greater conversations, Urban Brew Café opened its doors in the heart of Mumbai with a simple belief — that a perfect cup of coffee can make any day better. We source our beans from the finest estates across Coorg, Chikmagalur, and Araku Valley, roasted in-house to bring you a truly Indian specialty experience.
+        </p>
+        <div class="about-pillars reveal reveal-delay-3">
+          <div class="pillar">
+            <div class="pillar-icon">🌿</div>
+            <div class="pillar-title">Farm to Cup</div>
+            <div class="pillar-text">Ethically sourced beans from Indian estates, roasted fresh weekly.</div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">🛋️</div>
+            <div class="pillar-title">Cozy Ambience</div>
+            <div class="pillar-text">Warm lighting, comfortable seating, and a calm atmosphere.</div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">👨‍🍳</div>
+            <div class="pillar-title">Expert Baristas</div>
+            <div class="pillar-text">Our team is trained in specialty coffee arts and hospitality.</div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">🍰</div>
+            <div class="pillar-title">Fresh Bakes</div>
+            <div class="pillar-text">Pastries, cakes and bites baked fresh every morning, on-site.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ MENU ══════════ -->
+  <section class="menu" id="menu">
+    <div class="container">
+      <div class="menu-header reveal">
+        <div>
+          <span class="section-label">What We Serve</span>
+          <h2 class="section-title">Our <em>Menu</em></h2>
+        </div>
+      </div>
+      <div class="menu-filter reveal reveal-delay-1">
+        <button class="filter-btn active" data-filter="all">All Items</button>
+        <button class="filter-btn" data-filter="hot">Hot Coffee</button>
+        <button class="filter-btn" data-filter="cold">Cold Coffee</button>
+        <button class="filter-btn" data-filter="food">Food & Bakes</button>
+        <button class="filter-btn" data-filter="special">Specials</button>
+      </div>
+      <div class="menu-grid" id="menuGrid">
+
+        <!-- HOT COFFEES -->
+        <div class="menu-card visible" data-category="hot">
+          <img src="https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?w=500&q=80" class="menu-card-img" alt="Espresso" loading="lazy" />
+          <div class="menu-card-body">
+            <div class="menu-card-category">Hot Coffee</div>
+            <div class="menu-card-name">Classic Espresso</div>
+            <div class="menu-card-desc">A rich, concentrated shot of our signature house blend with a velvety crema.</div>
+            <div class="menu-card-footer">
+              <div class="menu-card-price">₹140</div>
+              <span class="menu-tag tag-hot">🔥 Hot</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card visible" data-category="hot">
+          <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=500&q=80" class="menu-card-img" alt="Cappuccino" loading="lazy" />
+          <div class="menu-card-body">
+            <div class="menu-card-category">Hot Coffee</div>
+            <div class="menu-card-name">Creamy Cappuccino</div>
+            <div class="menu-card-desc">Equal parts espresso, steamed milk, and silky foam — perfectly balanced.</div>
+            <div class="menu-card-footer">
+              <div class="menu-card-price">₹180</div>
+              <span class="menu-tag tag-hot">🔥 Hot</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card visible" data-category="hot">
+          <img src="https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?w=500&q=80" class="menu-card-img" alt="Latte" loading="lazy" />
+          <div class="menu-card-body">
+            <div class="menu-card-category">Hot Coffee</div>
+            <div class="menu-card-name">Cafe Latte</div>
+            <div class="menu-card-desc">Smooth espresso with generous steamed milk and a light microfoam finish.</div>
+            <div class="menu-card-footer">
+              <div class="menu-card-price">₹190</div>
+              <span class="menu-tag tag-hot">🔥 Hot</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card visible" data-category="hot special">
+          <img src="https://images.unsplash.com/photo-1485808191679-5f86510bd9d3?w=500&q=80" class="menu-card-img" alt="Caramel Latte" loading="lazy" />
+          <div class="menu-card-body">
+            <div class="menu-card-category">Signature Special</div>
+            <div class="menu-card-name">Salted Caramel Latte</div>
+            <div class="menu-card-desc">Our best-seller. Espresso, steamed milk, house caramel sauce and a pinch of sea salt.</div>
+            <div class="menu-card-footer">
+              <div class="menu-card-price">₹220</div>
+              <span class="menu-tag tag-new">⭐ Best Seller</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- COLD COFFEES -->
+        <div class="menu-card visible" data-category="cold">
+          <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090b?w=500&q=80" class="menu-card-img" alt="Cold Coffee" loading="lazy" />
+          <div class="menu-card-body">
+            <div class="menu-card-category">Cold Coffee</div>
+            <div class="menu-card-name">Classic Cold Coffee</div>
+            <div class="menu-card-desc">Chilled blended coffee with full-cream milk and a whipped cream crown.</div>
+            <div class="menu-card-footer">
+              <div class="menu-card-price">₹200</div>
+              <span class="menu-tag tag-cold">🧊 Cold</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card visible" data-category="cold">
+          <img src="https://images.unsplash.com/photo-1504630083234-14187a9df0f5?w=500&q=80" class="menu-card-img" alt="Cold Brew" loading="lazy" />
+          <div class="menu-card-body">
+            <div class="menu-card-category">Cold Coffee</div>
+            <div class="menu-card-name">Slow Cold Brew</div>
+            <div class="menu-card-desc">12-hour steeped cold brew — smooth, bold and naturally sweet.</div>
+            <div class="menu-card-footer">
+              <div class="menu-card-price">₹230</div>
+              <span class="menu-tag tag-cold">🧊 Cold</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card visible" data-category="cold special">
+          <img src="https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?w=500&q=80" class="menu-card-img" alt="Mocha" loading="lazy" />
+          <div class="menu-card-body">
+            <div class="menu-card-category">Cold Special</div>
+            <div class="menu-card-name">Iced Hazelnut Mocha</div>
+            <div class="menu-card-desc">Espresso with hazelnut syrup, chocolate sauce and cold milk over ice.</div>
+            <div class="menu-card-footer">
+              <div class="menu-card-price">₹260</div>
+              <span class="menu-tag tag-new">✨ New</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- FOOD & BAKES -->
+        <div class="menu-card visible" data-category="food">
+          <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=500&q=80" class="menu-card-img" alt="Croissant" loading="lazy" />
+          <div class="menu-card-body">
+            <div class="menu-card-category">Bakes</div>
+            <div class="menu-card-name">Butter Croissant</div>
+            <div class="menu-card-desc">Flaky, golden layers of French-style pastry, baked fresh every morning.</div>
+            <div class="menu-card-footer">
+              <div class="menu-card-price">₹160</div>
+              <span class="menu-tag tag-veg">🌿 Veg</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card visible" data-category="food">
+          <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=500&q=80" class="menu-card-img" alt="Cheesecake" loading="lazy" />
+          <div class="menu-card-body">
+            <div class="menu-card-category">Desserts</div>
+            <div class="menu-card-name">Blueberry Cheesecake</div>
+            <div class="menu-card-desc">Classic NY-style cheesecake with a blueberry compote topping. Limited daily.</div>
+            <div class="menu-card-footer">
+              <div class="menu-card-price">₹280</div>
+              <span class="menu-tag tag-veg">🌿 Veg</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card visible" data-category="food special">
+          <img src="https://images.unsplash.com/photo-1484723091739-30a097e8f929?w=500&q=80" class="menu-card-img" alt="Avocado Toast" loading="lazy" />
+          <div class="menu-card-body">
+            <div class="menu-card-category">All-Day Breakfast</div>
+            <div class="menu-card-name">Avocado Toast</div>
+            <div class="menu-card-desc">Toasted sourdough, smashed avocado, cherry tomatoes, feta and microgreens.</div>
+            <div class="menu-card-footer">
+              <div class="menu-card-price">₹320</div>
+              <span class="menu-tag tag-new">🌟 Chef's Pick</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ BOOKING ══════════ -->
+  <section class="booking" id="booking">
+    <div class="container">
+      <div class="booking-wrap">
+        <div class="booking-info">
+          <span class="section-label reveal">Reserve Your Spot</span>
+          <h2 class="section-title reveal reveal-delay-1">Book a Table<br><em>in Seconds</em></h2>
+          <p class="booking-tagline reveal reveal-delay-2">
+            Skip the wait. Reserve your favourite corner at Urban Brew and arrive to a 
+            warm welcome, your seat ready, and your coffee on its way.
+          </p>
+          <div class="booking-perks reveal reveal-delay-3">
+            <div class="perk">
+              <div class="perk-icon">📅</div>
+              <div>
+                <div class="perk-title">Instant Confirmation</div>
+                <div class="perk-text">Book online and receive confirmation instantly — no calls needed.</div>
+              </div>
+            </div>
+            <div class="perk">
+              <div class="perk-icon">⏰</div>
+              <div>
+                <div class="perk-title">Flexible Timing</div>
+                <div class="perk-text">Choose any slot between 8 AM and 9 PM, 7 days a week.</div>
+              </div>
+            </div>
+            <div class="perk">
+              <div class="perk-icon">💺</div>
+              <div>
+                <div class="perk-title">Preferred Seating</div>
+                <div class="perk-text">Request window seats, indoor booths, or outdoor terrace spots.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="booking-form-wrap reveal reveal-delay-2">
+          <div id="bookingForm">
+            <div class="form-title">Reserve Your Table</div>
+            <div class="form-subtitle">Fill in your details and we'll have it ready.</div>
+
+            <div class="form-group">
+              <label for="name">Your Name *</label>
+              <input type="text" id="name" placeholder="E.g. Priya Sharma" />
+              <div class="error-msg" id="nameErr">Please enter your name.</div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="date">Date *</label>
+                <input type="date" id="date" />
+                <div class="error-msg" id="dateErr">Please pick a valid date.</div>
+              </div>
+              <div class="form-group">
+                <label for="time">Time *</label>
+                <select id="time">
+                  <option value="">Select time</option>
+                  <option>8:00 AM</option>
+                  <option>9:00 AM</option>
+                  <option>10:00 AM</option>
+                  <option>11:00 AM</option>
+                  <option>12:00 PM</option>
+                  <option>1:00 PM</option>
+                  <option>2:00 PM</option>
+                  <option>3:00 PM</option>
+                  <option>4:00 PM</option>
+                  <option>5:00 PM</option>
+                  <option>6:00 PM</option>
+                  <option>7:00 PM</option>
+                  <option>8:00 PM</option>
+                  <option>9:00 PM</option>
+                </select>
+                <div class="error-msg" id="timeErr">Please select a time.</div>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="guests">Guests *</label>
+                <select id="guests">
+                  <option value="">Number of guests</option>
+                  <option>1 Guest</option>
+                  <option>2 Guests</option>
+                  <option>3 Guests</option>
+                  <option>4 Guests</option>
+                  <option>5 Guests</option>
+                  <option>6 Guests</option>
+                  <option>7+ Guests (call us)</option>
+                </select>
+                <div class="error-msg" id="guestsErr">Please select number of guests.</div>
+              </div>
+              <div class="form-group">
+                <label for="seating">Seating Preference</label>
+                <select id="seating">
+                  <option value="">Any preference</option>
+                  <option>Indoor — Booth</option>
+                  <option>Indoor — Window</option>
+                  <option>Outdoor — Terrace</option>
+                  <option>Private Nook</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Phone Number *</label>
+              <input type="tel" id="phone" placeholder="+91 98765 43210" />
+              <div class="error-msg" id="phoneErr">Please enter a valid phone number.</div>
+            </div>
+
+            <div class="form-group">
+              <label for="notes">Special Requests</label>
+              <textarea id="notes" placeholder="Birthday celebration, dietary requirements, high chair needed..."></textarea>
+            </div>
+
+            <div class="form-submit">
+              <button class="btn btn-primary btn-submit" onclick="submitBooking()">
+                ☕ Confirm My Booking
+              </button>
+            </div>
+          </div>
+
+          <!-- Confirmation -->
+          <div class="booking-confirmation" id="bookingConfirmation">
+            <div class="confirm-icon">🎉</div>
+            <div class="confirm-title">You're all set!</div>
+            <div class="confirm-text">Your table has been reserved at Urban Brew Café. We're excited to host you!</div>
+            <div class="confirm-details" id="confirmDetails"></div>
+            <div class="confirm-text" style="margin-top:12px; font-size:0.85rem; color: var(--text-light);">
+              A confirmation will be sent to your phone. See you soon! ☕
+            </div>
+            <br>
+            <button class="btn btn-primary" onclick="resetForm()" style="margin: 0 auto;">Make Another Booking</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ TESTIMONIALS ══════════ -->
+  <section class="testimonials">
+    <div class="container">
+      <div class="testimonials-header">
+        <span class="section-label reveal">What Guests Say</span>
+        <h2 class="section-title reveal reveal-delay-1">Loved by <em>Mumbai</em></h2>
+      </div>
+    </div>
+    <div class="reviews-track" id="reviewsTrack">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">"Urban Brew has become my go-to morning ritual. The caramel latte is absolutely divine, and the ambience makes you want to stay for hours. The staff always remembers my order!"</div>
+        <div class="review-author">
+          <img src="https://i.pravatar.cc/100?img=47" class="review-avatar" alt="Priya" loading="lazy" />
+          <div>
+            <div class="review-name">Priya Mehta</div>
+            <div class="review-loc">Bandra, Mumbai</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">"Booked a table for our anniversary — the staff went above and beyond. The food was fresh, coffee was exceptional, and the terrace seating at sunset was absolutely magical."</div>
+        <div class="review-author">
+          <img src="https://i.pravatar.cc/100?img=52" class="review-avatar" alt="Rohan" loading="lazy" />
+          <div>
+            <div class="review-name">Rohan & Sneha Kapoor</div>
+            <div class="review-loc">Powai, Mumbai</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">"The cold brew here is unbeatable. I've tried cafés all over the city and nothing matches Urban Brew's quality. The avocado toast is a must-try!"</div>
+        <div class="review-author">
+          <img src="https://i.pravatar.cc/100?img=60" class="review-avatar" alt="Aditya" loading="lazy" />
+          <div>
+            <div class="review-name">Aditya Patel</div>
+            <div class="review-loc">Andheri West, Mumbai</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★☆</div>
+        <div class="review-text">"Wonderful place to work from. Fast WiFi, great playlist, and the team never rushes you. The blueberry cheesecake is absolutely sinful — get it before it sells out!"</div>
+        <div class="review-author">
+          <img src="https://i.pravatar.cc/100?img=32" class="review-avatar" alt="Kavya" loading="lazy" />
+          <div>
+            <div class="review-name">Kavya Nair</div>
+            <div class="review-loc">Goregaon, Mumbai</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">"Brought my parents here for the first time and they were blown away. The cappuccino reminded them of their trip to Italy. The warm interiors and friendly staff made us feel right at home."</div>
+        <div class="review-author">
+          <img src="https://i.pravatar.cc/100?img=22" class="review-avatar" alt="Arjun" loading="lazy" />
+          <div>
+            <div class="review-name">Arjun Sharma</div>
+            <div class="review-loc">Juhu, Mumbai</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ CONTACT ══════════ -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="contact-wrap">
+        <div class="contact-info">
+          <span class="section-label reveal">Find Us</span>
+          <h2 class="section-title reveal reveal-delay-1">Come Say <em>Hello</em></h2>
+          <p class="contact-tagline reveal reveal-delay-2">
+            We're tucked in the heart of Mumbai, ready to welcome you with a warm cup and an even warmer smile.
+          </p>
+          <div class="contact-cards reveal reveal-delay-3">
+            <div class="contact-card">
+              <div class="contact-icon">📍</div>
+              <div>
+                <div class="contact-card-title">Our Address</div>
+                <div class="contact-card-value">42, Hill Road, Bandra West<br>Mumbai, Maharashtra 400050, India</div>
+              </div>
+            </div>
+            <div class="contact-card">
+              <div class="contact-icon">📞</div>
+              <div>
+                <div class="contact-card-title">Phone</div>
+                <div class="contact-card-value"><a href="tel:+919876543210">+91 98765 43210</a></div>
+              </div>
+            </div>
+            <div class="contact-card">
+              <div class="contact-icon">✉️</div>
+              <div>
+                <div class="contact-card-title">Email</div>
+                <div class="contact-card-value"><a href="mailto:hello@urbanbrewcafe.in">hello@urbanbrewcafe.in</a></div>
+              </div>
+            </div>
+            <div class="contact-card">
+              <div class="contact-icon">🕐</div>
+              <div>
+                <div class="contact-card-title">Hours</div>
+                <div class="contact-card-value">
+                  <div class="hours-grid">
+                    <div class="hour-row"><strong>Mon – Fri</strong><span>8:00 AM – 10:00 PM</span></div>
+                    <div class="hour-row"><strong>Saturday</strong><span>9:00 AM – 11:00 PM</span></div>
+                    <div class="hour-row"><strong>Sunday</strong><span>9:00 AM – 9:00 PM</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="social-links reveal reveal-delay-4">
+            <a class="social-btn" href="#" title="Instagram">📸</a>
+            <a class="social-btn" href="#" title="Facebook">👍</a>
+            <a class="social-btn" href="#" title="WhatsApp">💬</a>
+            <a class="social-btn" href="#" title="Zomato">🍽️</a>
+          </div>
+        </div>
+
+        <div class="map-wrap reveal reveal-delay-2">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3771.244937700052!2d72.8292!3d19.0596!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c9b888ae67fd%3A0x1d3a2e6ea2f12901!2sBandra%20West%2C%20Mumbai%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1620000000000!5m2!1sen!2sin"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Urban Brew Café Location Map"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ FOOTER ══════════ -->
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="logo">Urban<span>Brew</span></div>
+          <p class="footer-desc">Mumbai's favourite specialty café. From farm-fresh beans to handcrafted brews, every cup tells a story of quality and care.</p>
+        </div>
+        <div>
+          <div class="footer-col-title">Quick Links</div>
+          <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#about">About Us</a>
+            <a href="#menu">Menu</a>
+            <a href="#booking">Book a Table</a>
+            <a href="#contact">Contact</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Offerings</div>
+          <div class="footer-links">
+            <a href="#menu">Hot Coffees</a>
+            <a href="#menu">Cold Brews</a>
+            <a href="#menu">All-Day Breakfast</a>
+            <a href="#menu">Seasonal Specials</a>
+            <a href="#booking">Private Events</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2025 Urban Brew Café. All rights reserved.</div>
+        <div>Made with ☕ in Mumbai, India</div>
+        <div><a href="#">Privacy Policy</a> · <a href="#">Terms</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">↑</button>
+
+  <!-- ══════════ JAVASCRIPT ══════════ -->
+  <script>
+    /* Navbar */
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+      document.getElementById('backTop').classList.toggle('visible', window.scrollY > 400);
+    });
+
+    /* Mobile Nav */
+    function toggleMenu() {
+      const h = document.getElementById('hamburger');
+      const n = document.getElementById('mobileNav');
+      h.classList.toggle('open');
+      n.classList.toggle('open');
+      document.body.style.overflow = n.classList.contains('open') ? 'hidden' : '';
+    }
+
+    /* Menu Filter */
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        const filter = this.dataset.filter;
+        document.querySelectorAll('.menu-card').forEach(card => {
+          const cats = card.dataset.category || '';
+          const show = filter === 'all' || cats.includes(filter);
+          card.classList.toggle('visible', show);
+        });
+      });
+    });
+
+    /* Form Validation & Booking */
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('date').setAttribute('min', today);
+
+    function showError(id, errId, show) {
+      document.getElementById(id).classList.toggle('error', show);
+      document.getElementById(errId).classList.toggle('show', show);
+    }
+
+    function submitBooking() {
+      const name   = document.getElementById('name').value.trim();
+      const date   = document.getElementById('date').value;
+      const time   = document.getElementById('time').value;
+      const guests = document.getElementById('guests').value;
+      const phone  = document.getElementById('phone').value.trim();
+
+      let valid = true;
+
+      if (!name) { showError('name','nameErr',true); valid=false; } else showError('name','nameErr',false);
+
+      const dateVal = date ? new Date(date) : null;
+      const isDateOk = dateVal && dateVal >= new Date(today);
+      if (!isDateOk) { showError('date','dateErr',true); valid=false; } else showError('date','dateErr',false);
+
+      if (!time) { showError('time','timeErr',true); valid=false; } else showError('time','timeErr',false);
+      if (!guests) { showError('guests','guestsErr',true); valid=false; } else showError('guests','guestsErr',false);
+
+      const phoneOk = /^[\+\d\s\-]{7,15}$/.test(phone);
+      if (!phoneOk) { showError('phone','phoneErr',true); valid=false; } else showError('phone','phoneErr',false);
+
+      if (!valid) return;
+
+      const seating = document.getElementById('seating').value || 'Any available';
+      const dateStr = new Date(date).toLocaleDateString('en-IN', {weekday:'long', year:'numeric', month:'long', day:'numeric'});
+
+      document.getElementById('confirmDetails').innerHTML = `
+        <strong>Name:</strong> ${name}<br>
+        <strong>Date:</strong> ${dateStr}<br>
+        <strong>Time:</strong> ${time}<br>
+        <strong>Guests:</strong> ${guests}<br>
+        <strong>Seating:</strong> ${seating}
+      `;
+
+      document.getElementById('bookingForm').style.display = 'none';
+      const conf = document.getElementById('bookingConfirmation');
+      conf.classList.add('show');
+      conf.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function resetForm() {
+      document.getElementById('bookingForm').style.display = 'block';
+      document.getElementById('bookingConfirmation').classList.remove('show');
+      ['name','date','phone','notes'].forEach(id => document.getElementById(id).value = '');
+      ['time','guests','seating'].forEach(id => document.getElementById(id).selectedIndex = 0);
+    }
+
+    /* Scroll Reveal */
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => observer.observe(el));
+
+    /* Reviews drag scroll */
+    const track = document.getElementById('reviewsTrack');
+    let isDragging = false, startX, scrollLeft;
+    track.addEventListener('mousedown', e => { isDragging=true; startX=e.pageX-track.offsetLeft; scrollLeft=track.scrollLeft; track.style.cursor='grabbing'; });
+    track.addEventListener('mouseleave', () => { isDragging=false; track.style.cursor='grab'; });
+    track.addEventListener('mouseup', () => { isDragging=false; track.style.cursor='grab'; });
+    track.addEventListener('mousemove', e => { if(!isDragging) return; e.preventDefault(); const x=e.pageX-track.offsetLeft; track.scrollLeft=scrollLeft-(x-startX)*1.5; });
+  </script>
+</body>
+</html>
